@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.amgaa.introweb.modules.service.ServiceMapper">
+
+    <resultMap id="serviceMap" type="com.amgaa.introweb.modules.service.ServiceModel">
+        <id property="seq" column="seq"/>
+        <result property="sortOrder" column="sort_order"/>
+        <result property="icon" column="icon"/>
+        <result property="titleEn" column="title_en"/>
+        <result property="titleMn" column="title_mn"/>
+        <result property="descEn" column="desc_en"/>
+        <result property="descMn" column="desc_mn"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="createdBy" column="created_by"/>
+        <result property="modifiedAt" column="modified_at"/>
+        <result property="modifiedBy" column="modified_by"/>
+        <result property="delYn" column="del_yn"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="serviceMap">
+        SELECT * FROM t_service WHERE del_yn = 'N' ORDER BY sort_order ASC, seq ASC
+    </select>
+
+    <select id="findBySeq" resultMap="serviceMap">
+        SELECT * FROM t_service WHERE seq = #{seq} AND del_yn = 'N'
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="seq">
+        INSERT INTO t_service
+            (sort_order, icon, title_en, title_mn, desc_en, desc_mn,
+             created_at, created_by, modified_at, modified_by, del_yn)
+        VALUES
+            (#{sortOrder}, #{icon}, #{titleEn}, #{titleMn}, #{descEn}, #{descMn},
+             #{createdAt}, #{createdBy}, #{modifiedAt}, #{modifiedBy}, #{delYn})
+    </insert>
+
+    <update id="update">
+        UPDATE t_service
+        <set>
+            sort_order = #{sortOrder},
+            <if test="icon != null">icon = #{icon},</if>
+            <if test="titleEn != null">title_en = #{titleEn},</if>
+            <if test="titleMn != null">title_mn = #{titleMn},</if>
+            <if test="descEn != null">desc_en = #{descEn},</if>
+            <if test="descMn != null">desc_mn = #{descMn},</if>
+            modified_at = #{modifiedAt},
+            modified_by = #{modifiedBy}
+        </set>
+        WHERE seq = #{seq} AND del_yn = 'N'
+    </update>
+
+    <update id="softDelete">
+        UPDATE t_service
+        SET del_yn = 'Y', modified_at = NOW(), modified_by = #{modifiedBy}
+        WHERE seq = #{seq}
+    </update>
+
+</mapper>

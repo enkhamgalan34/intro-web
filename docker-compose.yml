@@ -1,0 +1,44 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: introweb
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./backend/src/main/resources/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_NAME: introweb
+      DB_USER: root
+      DB_PASSWORD: root
+      CORS_ORIGINS: http://localhost:3000
+      JWT_SECRET: change-me-to-a-long-random-secret-at-least-32-bytes
+    ports:
+      - "8080:8080"
+
+  # Frontend is typically run with `npm run dev` locally or deployed to Vercel.
+  # Uncomment to containerize once a Dockerfile is added to ./frontend.
+  # frontend:
+  #   build: ./frontend
+  #   environment:
+  #     NEXT_PUBLIC_API_BASE: http://localhost:8080/web
+  #   ports:
+  #     - "3000:3000"
+  #   depends_on:
+  #     - backend
+
+volumes:
+  db_data:

@@ -1,0 +1,58 @@
+{
+  "nav": {
+    "about": "About",
+    "skills": "Skills",
+    "experience": "Experience",
+    "services": "Services",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "hero": {
+    "greeting": "Hi, I'm Enkh-Amgalan (Amgaa)",
+    "title": "Full-Stack Developer building end-to-end web solutions",
+    "subtitle": "Frontend & backend, APIs, databases, cloud & DevOps — reliable, scalable products for finance, enterprise, messaging and e-commerce.",
+    "cta": "Work with me",
+    "secondary": "View projects"
+  },
+  "about": {
+    "title": "About me",
+    "experience": "Experience",
+    "years": "years",
+    "role": "Role",
+    "location": "Location",
+    "languages": "Languages"
+  },
+  "skills": {
+    "title": "Skills & tech",
+    "subtitle": "The stack I build and ship with."
+  },
+  "experience": {
+    "title": "Experience",
+    "subtitle": "Where I've built and shipped."
+  },
+  "services": {
+    "title": "What I do",
+    "subtitle": "Full-stack delivery from idea to production."
+  },
+  "projects": {
+    "title": "Selected work",
+    "subtitle": "A few projects across domains.",
+    "visit": "Visit"
+  },
+  "contact": {
+    "title": "Let's build something",
+    "subtitle": "Tell me about your project and I'll get back to you.",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone",
+    "name": "Name",
+    "email": "Email",
+    "company": "Company",
+    "budget": "Budget",
+    "message": "Message",
+    "send": "Send message",
+    "mailtoHint": "This opens your email app with the message ready to send.",
+    "sending": "Sending…",
+    "success": "Thanks — your message was sent.",
+    "error": "Something went wrong. Please email me directly."
+  }
+}

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.amgaa.introweb.modules.project.ProjectMapper">
+
+    <resultMap id="projectMap" type="com.amgaa.introweb.modules.project.ProjectModel">
+        <id property="seq" column="seq"/>
+        <result property="slug" column="slug"/>
+        <result property="featured" column="featured"/>
+        <result property="sortOrder" column="sort_order"/>
+        <result property="titleEn" column="title_en"/>
+        <result property="titleMn" column="title_mn"/>
+        <result property="summaryEn" column="summary_en"/>
+        <result property="summaryMn" column="summary_mn"/>
+        <result property="bodyEn" column="body_en"/>
+        <result property="bodyMn" column="body_mn"/>
+        <result property="url" column="url"/>
+        <result property="repoUrl" column="repo_url"/>
+        <result property="thumbnail" column="thumbnail"/>
+        <result property="domain" column="domain"/>
+        <result property="stack" column="stack"/>
+        <result property="projectYear" column="project_year"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="createdBy" column="created_by"/>
+        <result property="modifiedAt" column="modified_at"/>
+        <result property="modifiedBy" column="modified_by"/>
+        <result property="delYn" column="del_yn"/>
+    </resultMap>
+
+    <sql id="whereFilter">
+        WHERE del_yn = 'N'
+        <if test="filter != null and filter.keyword != null and filter.keyword != ''">
+            AND (title_en LIKE CONCAT('%', #{filter.keyword}, '%')
+                 OR title_mn LIKE CONCAT('%', #{filter.keyword}, '%')
+                 OR summary_en LIKE CONCAT('%', #{filter.keyword}, '%'))
+        </if>
+        <if test="filter != null and filter.domain != null and filter.domain != ''">
+            AND domain = #{filter.domain}
+        </if>
+    </sql>
+
+    <select id="findList" resultMap="projectMap">
+        SELECT * FROM t_project
+        <include refid="whereFilter"/>
+        ORDER BY ${orderBy}
+        LIMIT #{req.limit} OFFSET #{req.offset}
+    </select>
+
+    <select id="countList" resultType="long">
+        SELECT COUNT(*) FROM t_project
+        <include refid="whereFilter"/>
+    </select>
+
+    <select id="findBySlug" resultMap="projectMap">
+        SELECT * FROM t_project WHERE slug = #{slug} AND del_yn = 'N'
+    </select>
+
+    <select id="findBySeq" resultMap="projectMap">
+        SELECT * FROM t_project WHERE seq = #{seq} AND del_yn = 'N'
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="seq">
+        INSERT INTO t_project
+            (slug, featured, sort_order, title_en, title_mn, summary_en, summary_mn,
+             body_en, body_mn, url, repo_url, thumbnail, domain, stack, project_year,
+             created_at, created_by, modified_at, modified_by, del_yn)
+        VALUES
+            (#{slug}, #{featured}, #{sortOrder}, #{titleEn}, #{titleMn}, #{summaryEn}, #{summaryMn},
+             #{bodyEn}, #{bodyMn}, #{url}, #{repoUrl}, #{thumbnail}, #{domain}, #{stack}, #{projectYear},
+             #{createdAt}, #{createdBy}, #{modifiedAt}, #{modifiedBy}, #{delYn})
+    </insert>
+
+    <update id="update">
+        UPDATE t_project
+        <set>
+            <if test="slug != null">slug = #{slug},</if>
+            featured = #{featured},
+            sort_order = #{sortOrder},
+            <if test="titleEn != null">title_en = #{titleEn},</if>
+            <if test="titleMn != null">title_mn = #{titleMn},</if>
+            <if test="summaryEn != null">summary_en = #{summaryEn},</if>
+            <if test="summaryMn != null">summary_mn = #{summaryMn},</if>
+            <if test="bodyEn != null">body_en = #{bodyEn},</if>
+            <if test="bodyMn != null">body_mn = #{bodyMn},</if>
+            <if test="url != null">url = #{url},</if>
+            <if test="repoUrl != null">repo_url = #{repoUrl},</if>
+            <if test="thumbnail != null">thumbnail = #{thumbnail},</if>
+            <if test="domain != null">domain = #{domain},</if>
+            <if test="stack != null">stack = #{stack},</if>
+            <if test="projectYear != null">project_year = #{projectYear},</if>
+            modified_at = #{modifiedAt},
+            modified_by = #{modifiedBy}
+        </set>
+        WHERE seq = #{seq} AND del_yn = 'N'
+    </update>
+
+    <update id="softDelete">
+        UPDATE t_project
+        SET del_yn = 'Y', modified_at = NOW(), modified_by = #{modifiedBy}
+        WHERE seq = #{seq}
+    </update>
+
+</mapper>

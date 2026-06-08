@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.amgaa.introweb.modules.contact.ContactMapper">
+
+    <resultMap id="contactMap" type="com.amgaa.introweb.modules.contact.ContactModel">
+        <id property="seq" column="seq"/>
+        <result property="name" column="name"/>
+        <result property="email" column="email"/>
+        <result property="company" column="company"/>
+        <result property="budget" column="budget"/>
+        <result property="message" column="message"/>
+        <result property="locale" column="locale"/>
+        <result property="readYn" column="read_yn"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="createdBy" column="created_by"/>
+        <result property="modifiedAt" column="modified_at"/>
+        <result property="modifiedBy" column="modified_by"/>
+        <result property="delYn" column="del_yn"/>
+    </resultMap>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="seq">
+        INSERT INTO t_contact
+            (name, email, company, budget, message, locale, read_yn,
+             created_at, created_by, modified_at, modified_by, del_yn)
+        VALUES
+            (#{name}, #{email}, #{company}, #{budget}, #{message}, #{locale}, #{readYn},
+             #{createdAt}, #{createdBy}, #{modifiedAt}, #{modifiedBy}, #{delYn})
+    </insert>
+
+    <select id="findList" resultMap="contactMap">
+        SELECT * FROM t_contact WHERE del_yn = 'N'
+        ORDER BY ${orderBy}
+        LIMIT #{req.limit} OFFSET #{req.offset}
+    </select>
+
+    <select id="countList" resultType="long">
+        SELECT COUNT(*) FROM t_contact WHERE del_yn = 'N'
+    </select>
+
+    <update id="markRead">
+        UPDATE t_contact SET read_yn = 'Y', modified_at = NOW() WHERE seq = #{seq}
+    </update>
+
+</mapper>

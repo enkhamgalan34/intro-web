@@ -1,0 +1,6 @@
+# Normalize line endings in the repo to LF (avoids CRLF churn on Windows)
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.pdf binary
+*.xlsx binary

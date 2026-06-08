@@ -1,0 +1,12 @@
+# Personal source material — never commit
+worked_projects.txt
+Personality.xlsx
+project_analysis.md
+# CV PDFs contain private data (birthdate, registration no., salary) — keep out of git
+*.pdf
+docs/*.pdf
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
