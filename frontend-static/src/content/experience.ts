@@ -11,7 +11,7 @@ export interface ExperienceItem {
 
 export const experience: ExperienceItem[] = [
   {
-    period: "2021 — Present",
+    period: "2021 — 2026",
     roleEn: "Fullstack Developer",
     roleMn: "Fullstack хөгжүүлэгч",
     companyEn: "IT Wizard LLC",
